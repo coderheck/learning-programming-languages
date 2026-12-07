@@ -2,6 +2,7 @@
 using namespace std;
 #define tname "TNAME"
 #define ll long long 
+// __extension__ typedef __int128 i128;
 #define lout(x) \
     cout<<x<<"\n";\
     // cerr<<x<<"\n";

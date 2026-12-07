@@ -1,0 +1,59 @@
+#include <iostream>
+#include <queue>
+#include <string>
+#include <vector>
+using namespace std;
+#define tname "vbgrass"
+#define ll long long 
+// __extension__ typedef __int128 i128;
+#define lout(x) \
+    cout<<x<<"\n";\
+    // cerr<<x<<"\n";
+#define oout(x) \
+    cout<<x<<" ";\
+	// cerr<<x<<" ";
+// const ll maxn=200005,inff=1ll<<62;
+ll r,c;
+vector<string>g;
+vector<vector<bool>>vis;
+struct pos{ll x,y;};
+ll	dx[]={-1,0,1,0},
+	dy[]={0,1,0,-1};
+ll res=0;
+bool check(const ll &u,const ll &v){
+	return not(u<1 or u>r or v<1 or v>c or vis[u][v] or g[u][v]=='.');
+}
+void bfs(const ll &x,const ll &y){
+	res++;
+	queue<pos>q;
+	q.push({x,y});vis[x][y]=true;
+	while(q.size()){
+		ll x=q.front().x,y=q.front().y;q.pop();
+		for(ll i=0;i<4;i++){
+			ll nx=x+dx[i],ny=y+dy[i];
+			if(check(nx,ny)){q.push({nx,ny});vis[nx][ny]=true;}
+		}
+	}
+}
+int main(){
+	if(fopen(tname".inp","r")){
+		freopen(tname".inp","r",stdin);
+		// freopen(tname".out","w",stdout);
+	}
+	cin.tie(0)->sync_with_stdio(0);
+	cin>>r>>c;
+	g.assign(r+5,string());
+	vis.assign(r+5,vector<bool>(c+5,false));
+	for(ll i=1;i<=r;i++){cin>>g[i];g[i]="."+g[i];}
+	for(ll i=1;i<=r;i++){
+		for(ll j=1;j<=c;j++){
+			if(g[i][j]=='#' and not vis[i][j]){bfs(i,j);}
+		}
+	}
+	lout(res);
+}
+//     yo = gurt
+//   your = mom
+//    seg = tree
+//   code = blocks
+// status = AC
