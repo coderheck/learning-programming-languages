@@ -6,6 +6,7 @@ const ll modN=1000000007;
 const ll maxN=1000005;
 ll maxsz=0,hsh1[maxN],h2=0,p[maxN];
 string s,a;
+ll res=0;
 int main(){
 	cin.tie(nullptr)->sync_with_stdio(0);
 	p[0]=1,hsh1[0]=0;
@@ -20,6 +21,7 @@ int main(){
 	}
 	for(ll l=1,r=a.size()-1;r<s.size();l++,r++){
 		ll h1=(hsh1[r]-hsh1[l-1]*p[r-l+1]+modN*modN)%modN;
-		if(h1==h2){cout<<l<<" ";}
+		if(h1==h2){res++;}
 	}
+	cout<<res;
 }
