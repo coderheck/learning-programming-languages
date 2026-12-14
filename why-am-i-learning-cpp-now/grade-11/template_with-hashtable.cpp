@@ -25,12 +25,6 @@ using namespace std;
 // using umap=gp_hash_table<K,V,chash,equal_to<K>,direct_mask_range_hashing<K>,linear_probe_fn<>,hash_standard_resize_policy<hash_exponential_size_policy<>,hash_load_check_resize_trigger<true>,true>>;
 // #define umap unordered_map
 // #define ordered_set tree<ll,null_type,less<ll>,rb_tree_tag,tree_order_statistics_node_update>
-#define lout(x) \
-    cout<<x<<"\n";\
-    // cerr<<x<<"\n";
-#define oout(x) \
-    cout<<x<<" ";\
-	// cerr<<x<<" ";
 // const ll maxn=200005,inff=1ll<<62;
 
 int main(){
